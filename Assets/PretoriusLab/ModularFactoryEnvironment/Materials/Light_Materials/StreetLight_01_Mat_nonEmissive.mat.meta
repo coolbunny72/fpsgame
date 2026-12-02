@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: fdb3d99ba7034e04ca0ffb3b4916db65
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 223360
+  packageName: Factory Abandoned Environment
+  packageVersion: 1.0
+  assetPath: Assets/PretoriusLab/ModularFactoryEnvironment/Materials/Light_Materials/StreetLight_01_Mat_nonEmissive.mat
+  uploadId: 727282

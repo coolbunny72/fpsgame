@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c5d917d1447547f418d87c6b8e0984af
+timeCreated: 1464364160
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 223360
+  packageName: Factory Abandoned Environment
+  packageVersion: 1.0
+  assetPath: Assets/PretoriusLab/ModularFactoryEnvironment/VFX/Materials/mat_particlesSteam.mat
+  uploadId: 727282
