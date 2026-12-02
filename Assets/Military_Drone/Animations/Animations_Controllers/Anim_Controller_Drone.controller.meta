@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f50daf1b8cfe5b64c876c4e442af9c1c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 342078
+  packageName: Drones Military
+  packageVersion: 1.0
+  assetPath: Assets/Military_Drone/Animations/Animations_Controllers/Anim_Controller_Drone.controller
+  uploadId: 811396

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b9f5424d63da8f648b1a5a556a84ec7f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 342078
+  packageName: Drones Military
+  packageVersion: 1.0
+  assetPath: Assets/Military_Drone/Materials/Hands_01.mat
+  uploadId: 811396

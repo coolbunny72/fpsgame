@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 502e24b30da3fc34d8f7db99442a4b86
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 342078
+  packageName: Drones Military
+  packageVersion: 1.0
+  assetPath: Assets/Military_Drone/Materials/Joystick_Screen.mat
+  uploadId: 811396

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 8e4d70d30f7f5da4baa6207d076c6420
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 342078
+  packageName: Drones Military
+  packageVersion: 1.0
+  assetPath: Assets/Military_Drone/Prefab/Military_Drone_01_01.prefab
+  uploadId: 811396
