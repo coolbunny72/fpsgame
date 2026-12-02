@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a8e6fb127999dd947b9c4f665fb6167b
+timeCreated: 1458064325
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Ironclad/Particles/Textures&Materials/LaserIgnition.mat
+  uploadId: 626975

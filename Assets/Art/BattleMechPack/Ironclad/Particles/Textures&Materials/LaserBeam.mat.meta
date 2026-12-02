@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 450cfeea2645aac4085f78070f040375
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Ironclad/Particles/Textures&Materials/LaserBeam.mat
+  uploadId: 626975

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4093b5569f3a60b42b2215d0562c58c1
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Ironclad/Particles/Textures&Materials/LaserShotDustMaterial.mat
+  uploadId: 626975
