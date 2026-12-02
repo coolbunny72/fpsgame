@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d5ae670dcd069ce468495618c00d16ea
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Ironclad/Demo/Ironclad/IroncladDemoAnimatorLaserShort.controller
+  uploadId: 626975
