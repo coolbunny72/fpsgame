@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4c2fc059702823c438a8ed1ca47e5090
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Obliterator/Materials/Obliterator_Steel.mat
+  uploadId: 626975

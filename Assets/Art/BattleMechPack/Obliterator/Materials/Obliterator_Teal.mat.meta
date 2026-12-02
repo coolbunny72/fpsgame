@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 08bb6bbd1c3194040b3e94750ff6a54f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Obliterator/Materials/Obliterator_Teal.mat
+  uploadId: 626975
