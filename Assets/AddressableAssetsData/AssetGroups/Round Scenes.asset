@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Round Scenes
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Round Scenes
+  m_GUID: 5bab115f3d2e8d541977faa1543242fc
+  m_SerializeEntries:
+  - m_GUID: 00c44279de7e2ec428b48b6abb4fc224
+    m_Address: Round 1-5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    - round
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 047f8bf827144f66b7c76d2e926e5a9e
+    m_Address: Round 1-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    - round
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d3f1650daa7630448b57c96df401df9
+    m_Address: Round 2-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    - round
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 24e04d2375a3a2f47be392383061a864
+    m_Address: Round 2-4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    - round
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 396cb2b9cce997949b7aa9f7be97fb3d
+    m_Address: Round 1-4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    - round
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 52701fe89f06e9a4082c8348abdbc84f
+    m_Address: Round 2-5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    - round
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 58c1e792a6a3de64daccf7968f4651a0
+    m_Address: Round 1-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    - round
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 820fc6598dfb3344098c6d11c747f9b1
+    m_Address: Round 2-3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    - round
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8b2e106d49a909943bbc6f2473ce8239
+    m_Address: Round 1-3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    - round
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad5c7b61853f9cd4fac47308519eb489
+    m_Address: Round 2-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    - round
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c9f8fffb30c257d4882c29bcc2486f69
+    m_Address: Round 2-6
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    - round
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 54387b3ac37fa0a48b789af75e354eec, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: c6b3352f8d904d841906c4c2590bb135, type: 2}
+    - {fileID: 11400000, guid: f3ad7809e9ff5b24bbc07b7dd4106f35, type: 2}
