@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 41a049df8fd9f3a46a84d3496da31fcf
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Ironclad/Demo/Scripts/LaserShotExplosion.cs
+  uploadId: 626975

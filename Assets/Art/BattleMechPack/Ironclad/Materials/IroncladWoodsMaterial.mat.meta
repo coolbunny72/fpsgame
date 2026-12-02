@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4394cf6623d26334495c4c9a5a47f6e8
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Ironclad/Materials/IroncladWoodsMaterial.mat
+  uploadId: 626975

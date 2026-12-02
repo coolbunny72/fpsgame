@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 7c9912892fc4e9344a055e1ed831d91a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Ironclad/Demo/Scripts/LaserShotObject.cs
+  uploadId: 626975

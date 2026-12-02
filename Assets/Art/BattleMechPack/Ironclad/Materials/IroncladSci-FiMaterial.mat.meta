@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 72a55812ee9e6e040a8a5d2fb0232c28
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Ironclad/Materials/IroncladSci-FiMaterial.mat
+  uploadId: 626975

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a8435549147a3334591e66a18b91d302
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Ironclad/Materials/IroncladRedMaterial.mat
+  uploadId: 626975

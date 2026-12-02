@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 95f2b4db4dbdadf4fa929625c0baebe8
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Ironclad/Particles/LaserBeamPoint.prefab
+  uploadId: 626975
