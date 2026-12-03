@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 0586ecc4d71445441b98230d5a0e7bca
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 176115
+  packageName: 'PRO Effects: Sci-fi Shooter FX'
+  packageVersion: 1.2
+  assetPath: Assets/Knife/PRO Effects Sci fi FX/Shaders/Lightning.shader
+  uploadId: 718472

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 503466d96d9f2614cb9d2c20b51eadd1
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 176115
+  packageName: 'PRO Effects: Sci-fi Shooter FX'
+  packageVersion: 1.2
+  assetPath: Assets/Knife/PRO Effects Sci fi FX/Shaders/Shell.shader
+  uploadId: 718472
