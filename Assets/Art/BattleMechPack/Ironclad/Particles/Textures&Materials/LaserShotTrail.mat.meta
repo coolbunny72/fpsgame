@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f668bca5ca150d34589d2ec6dfdc43c4
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 270420
+  packageName: Battle Mechs Pack
+  packageVersion: 1.0
+  assetPath: Assets/Art/BattleMechPack/Ironclad/Particles/Textures&Materials/LaserShotTrail.mat
+  uploadId: 626975
