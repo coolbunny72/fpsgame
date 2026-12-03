@@ -1,4 +1,7 @@
 {
+    "vr": false,
+    "bluetooth": true,
+    "bluetoothSimulate": false,
     "graphics": {
         "qualityMode": "high",
         "lowRenderScale": 0.8500000238418579,
