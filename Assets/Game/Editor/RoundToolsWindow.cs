@@ -268,9 +268,9 @@ namespace FPSGame.EditorTools
             EditorGUILayout.LabelField("Scene fixups", EditorStyles.boldLabel);
             bool canSnap = !isMainMenu && (
                 GameObject.Find("User-Position") != null
-                || Object.FindAnyObjectByType<FPSGame.EnemySpawnPoint>(FindObjectsInactive.Include) != null
-                || Object.FindAnyObjectByType<FPSGame.BossSpawnPoint>(FindObjectsInactive.Include) != null
-                || Object.FindAnyObjectByType<FPSGame.EnemyAI>(FindObjectsInactive.Include) != null);
+                || ObjectFind.Any<EnemySpawnPoint>(includeInactive: true) != null
+                || ObjectFind.Any<BossSpawnPoint>(includeInactive: true) != null
+                || ObjectFind.Any<EnemyAI>(includeInactive: true) != null);
             using (new EditorGUI.DisabledScope(!canSnap))
             {
                 if (GUILayout.Button("Snap All To Ground", GUILayout.Height(28)))
@@ -802,7 +802,7 @@ namespace FPSGame.EditorTools
                 EditorUtility.SetDirty(root);
             }
 
-            foreach (var point in Object.FindObjectsByType<BossSpawnPoint>(FindObjectsInactive.Include))
+            foreach (var point in ObjectFind.All<BossSpawnPoint>(includeInactive: true))
             {
                 if (point == null) continue;
                 if (root != null && point.transform.IsChildOf(root.transform)) continue;
@@ -814,7 +814,7 @@ namespace FPSGame.EditorTools
             var spawner = Object.FindAnyObjectByType<EnemySpawner>();
             if (spawner != null && hasBoss)
             {
-                var point = Object.FindAnyObjectByType<BossSpawnPoint>(FindObjectsInactive.Include);
+                var point = ObjectFind.Any<BossSpawnPoint>(includeInactive: true);
                 if (point != null)
                 {
                     Undo.RecordObject(spawner, "Show Boss Spawn");
@@ -832,7 +832,7 @@ namespace FPSGame.EditorTools
             if (!scene.IsValid()) return null;
             foreach (var root in scene.GetRootGameObjects())
                 if (root.name == name) return root;
-            foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
+            foreach (var t in ObjectFind.All<Transform>(includeInactive: true))
                 if (t != null && t.parent == null && t.name == name) return t.gameObject;
             return null;
         }

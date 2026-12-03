@@ -1387,7 +1387,7 @@ namespace FPSGame
             }
 
             // Chain: nearby robots die in the blast (bosses take one hit instead of a full kill).
-            var enemies = FindObjectsByType<EnemyAI>();
+            var enemies = ObjectFind.All<EnemyAI>();
             for (int i = 0; i < enemies.Length; i++)
             {
                 var other = enemies[i];

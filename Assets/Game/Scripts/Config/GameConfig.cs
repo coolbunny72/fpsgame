@@ -242,6 +242,12 @@ namespace FPSGame
         public PlayerConfig player = new PlayerConfig();
         public CameraConfig camera = new CameraConfig();
         public BossConfig boss = new BossConfig();
+        [Tooltip("When true, render red-cyan anaglyph stereo for red/blue 3D glasses. When false, normal mono view.")]
+        public bool vr = false;
+        [Tooltip("When true, enable vibrating-suit Bluetooth pairing on the main menu (up to 4 suits).")]
+        public bool bluetooth = false;
+        [Tooltip("When true, use offline simulated suits instead of real BLE. Keep false for production hardware.")]
+        public bool bluetoothSimulate = false;
         [Tooltip("Multiplies every enemy attack (bullets, boss rockets, self-destruct blast). 1 = unchanged.")]
         public float enemyAttackMultiplier = 1f;
         [Tooltip("Per-boss hit counts keyed by EnemyAI.enemyTypeId. Falls back to boss.hitsToKill.")]

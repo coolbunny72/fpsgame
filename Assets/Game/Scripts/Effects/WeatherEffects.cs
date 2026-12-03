@@ -260,7 +260,7 @@ namespace FPSGame
         {
             if (m_Sun == null)
             {
-                foreach (var light in FindObjectsByType<Light>())
+                foreach (var light in ObjectFind.All<Light>())
                 {
                     if (light != null && light.type == LightType.Directional && light.enabled)
                     {

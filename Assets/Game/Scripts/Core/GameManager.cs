@@ -97,7 +97,7 @@ namespace FPSGame
             if (player == null) player = FindAnyObjectByType<PlayerController>();
             if (spawner == null) spawner = FindAnyObjectByType<EnemySpawner>();
             if (catalog == null) catalog = RoundCatalog.Load();
-            foreach (var ps in FindObjectsByType<ParticleSystem>(FindObjectsInactive.Include))
+            foreach (var ps in ObjectFind.All<ParticleSystem>(includeInactive: true))
                 ps.gameObject.SetActive(false);
             SceneFader.Ensure();
         }

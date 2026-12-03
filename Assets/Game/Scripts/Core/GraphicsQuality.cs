@@ -156,7 +156,7 @@ namespace FPSGame
 
             if (graphics.lowDisableLightShadows)
             {
-                foreach (var light in Object.FindObjectsByType<Light>(FindObjectsInactive.Include))
+                foreach (var light in ObjectFind.All<Light>(includeInactive: true))
                 {
                     if (light == null) continue;
                     if (!light.gameObject.scene.IsValid() || light.gameObject.scene != scene) continue;
@@ -174,7 +174,7 @@ namespace FPSGame
             var simple = Shader.Find("Universal Render Pipeline/Simple Lit");
             if (lit == null || simple == null) return;
 
-            foreach (var renderer in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include))
+            foreach (var renderer in ObjectFind.All<Renderer>(includeInactive: true))
             {
                 if (renderer == null) continue;
                 if (!renderer.gameObject.scene.IsValid() || renderer.gameObject.scene != scene) continue;

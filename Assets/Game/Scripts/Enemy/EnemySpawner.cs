@@ -301,7 +301,7 @@ namespace FPSGame
 
         void ClearScenePlacedScheduledRobots()
         {
-            var found = FindObjectsByType<EnemyAI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var found = ObjectFind.All<EnemyAI>(includeInactive: true);
             for (int i = 0; i < found.Length; i++)
             {
                 var enemy = found[i];

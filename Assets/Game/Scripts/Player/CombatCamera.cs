@@ -119,6 +119,13 @@ namespace FPSGame
             if (m_Player != null && m_Player.Health != null)
                 m_Player.Health.Damaged += OnPlayerDamaged;
             PlayerController.StateChanged += OnPlayerStateChanged;
+
+            if (GameConfig.Current.vr)
+            {
+                var anaglyph = GetComponent<Anaglyph3D>();
+                if (anaglyph == null) anaglyph = gameObject.AddComponent<Anaglyph3D>();
+                anaglyph.Begin();
+            }
         }
 
         void OnPlayerStateChanged(PlayerController player, PlayerState state)

@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
+using FPSGame;
 
 namespace FPSGame.EditorTools
 {
@@ -186,10 +187,10 @@ namespace FPSGame.EditorTools
         static bool CanSnapAnythingToGround()
         {
             if (FindAllUserPositions().Count > 0) return true;
-            if (Object.FindAnyObjectByType<EnemySpawnPoint>(FindObjectsInactive.Include) != null) return true;
-            if (Object.FindAnyObjectByType<BossSpawnPoint>(FindObjectsInactive.Include) != null) return true;
-            if (Object.FindAnyObjectByType<EnemyAI>(FindObjectsInactive.Include) != null) return true;
-            return Object.FindAnyObjectByType<PlayerController>(FindObjectsInactive.Include) != null;
+            if (ObjectFind.Any<EnemySpawnPoint>(includeInactive: true) != null) return true;
+            if (ObjectFind.Any<BossSpawnPoint>(includeInactive: true) != null) return true;
+            if (ObjectFind.Any<EnemyAI>(includeInactive: true) != null) return true;
+            return ObjectFind.Any<PlayerController>(includeInactive: true) != null;
         }
 
         /// <summary>
@@ -202,10 +203,10 @@ namespace FPSGame.EditorTools
             if (!scene.IsValid()) return false;
 
             var users = FindAllUserPositions();
-            var players = Object.FindObjectsByType<PlayerController>(FindObjectsInactive.Include);
-            var enemySpawns = Object.FindObjectsByType<EnemySpawnPoint>(FindObjectsInactive.Include);
-            var bossSpawns = Object.FindObjectsByType<BossSpawnPoint>(FindObjectsInactive.Include);
-            var enemies = Object.FindObjectsByType<EnemyAI>(FindObjectsInactive.Include);
+            var players = ObjectFind.All<PlayerController>(includeInactive: true);
+            var enemySpawns = ObjectFind.All<EnemySpawnPoint>(includeInactive: true);
+            var bossSpawns = ObjectFind.All<BossSpawnPoint>(includeInactive: true);
+            var enemies = ObjectFind.All<EnemyAI>(includeInactive: true);
 
             if (users.Count == 0 && players.Length == 0 && enemySpawns.Length == 0 && bossSpawns.Length == 0 && enemies.Length == 0)
                 return false;
@@ -304,7 +305,7 @@ namespace FPSGame.EditorTools
             var result = new List<GameObject>();
             foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
                 CollectNamed(root.transform, "User-Position", result);
-            foreach (var rig in Object.FindObjectsByType<UserPositionRig>(FindObjectsInactive.Include))
+            foreach (var rig in ObjectFind.All<UserPositionRig>(includeInactive: true))
             {
                 if (rig == null) continue;
                 if (!result.Contains(rig.gameObject)) result.Add(rig.gameObject);
@@ -570,7 +571,7 @@ namespace FPSGame.EditorTools
             groundY = 0f;
             var probe = new Bounds(coverBounds.center, coverBounds.size + Vector3.one * 6f);
             // Restrict to likely walkable meshes — factory scenes have thousands of MeshFilters.
-            var filters = Object.FindObjectsByType<MeshFilter>(FindObjectsInactive.Exclude)
+            var filters = ObjectFind.All<MeshFilter>()
                 .Where(mf => mf != null && mf.sharedMesh != null && IsLikelyGroundMeshName(mf.name))
                 .Where(mf =>
                 {

@@ -45,7 +45,7 @@ namespace FPSGame
             Cursor.visible = true;
             if (catalog == null) catalog = RoundCatalog.Load();
             EnsureCatalogScenesInBuild();
-            foreach (var ps in FindObjectsByType<ParticleSystem>(FindObjectsInactive.Include))
+            foreach (var ps in ObjectFind.All<ParticleSystem>(includeInactive: true))
                 ps.gameObject.SetActive(false);
             HideShowcaseRobot();
             var cam = Camera.main;
@@ -122,13 +122,18 @@ namespace FPSGame
             var root = TacticalUI.Canvas(transform, "MainMenuCanvas");
             var canvas = root.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 10;
+            // Stay above the anaglyph present pass when config.json vr=true.
+            canvas.sortingOrder = 100;
             SoftenBackground();
 
             var veil = TacticalUI.Box("BackdropVeil", root, Vector2.zero, Vector2.one, new Color(0.01f, 0.02f, 0.03f, 0.18f));
             veil.raycastTarget = false;
 
-            var frame = TacticalUI.Rect("MenuFrame", root, new Vector2(0.29f, 0.06f), new Vector2(0.71f, 0.94f));
+            bool bluetoothOn = GameConfig.Current != null && GameConfig.Current.bluetooth;
+            // Keep a clear gap from the left VIBE SUITS panel when bluetooth is enabled.
+            Vector2 frameMin = bluetoothOn ? new Vector2(0.34f, 0.06f) : new Vector2(0.29f, 0.06f);
+            Vector2 frameMax = bluetoothOn ? new Vector2(0.82f, 0.94f) : new Vector2(0.71f, 0.94f);
+            var frame = TacticalUI.Rect("MenuFrame", root, frameMin, frameMax);
             const float framePpu = 0.6f;
             var frameGlow = Shape(frame, "FrameGlow", MenuArt.Glow, new Color(0.15f, 0.7f, 1f, 0.75f), framePpu, -MenuArt.GlowPad / framePpu);
             frameGlow.gameObject.AddComponent<MenuGlowPulse>().BaseAlpha = 0.75f;
@@ -160,6 +165,10 @@ namespace FPSGame
 
             _play = MenuButton("Play", frame, "PLAY", new Vector2(0.08f, 0.055f), new Vector2(0.6f, 0.15f), Deploy, true, MenuArt.Play, 30f).GetComponent<UnityEngine.UI.Button>();
             MenuButton("Quit", frame, "QUIT", new Vector2(0.64f, 0.055f), new Vector2(0.92f, 0.15f), QuitGame, false, MenuArt.Exit, 22f);
+
+            // Vibrating-suit pairing (config.json → bluetooth) — left column, no overlap with MenuFrame.
+            if (bluetoothOn)
+                BluetoothSuitMenuPanel.Build(root, ButtonFont);
         }
 
         static void SoftenBackground()
