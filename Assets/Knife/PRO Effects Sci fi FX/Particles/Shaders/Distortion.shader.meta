@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: e97ab1a93bc08884a9cf20152f5c0b9d
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 176115
+  packageName: 'PRO Effects: Sci-fi Shooter FX'
+  packageVersion: 1.2
+  assetPath: Assets/Knife/PRO Effects Sci fi FX/Particles/Shaders/Distortion.shader
+  uploadId: 718472

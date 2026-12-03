@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: c67a1a67785a1f147878c7bcc82e4ef5
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 176115
+  packageName: 'PRO Effects: Sci-fi Shooter FX'
+  packageVersion: 1.2
+  assetPath: Assets/Knife/PRO Effects Sci fi FX/Particles/Shaders/Particle Specular.shader
+  uploadId: 718472

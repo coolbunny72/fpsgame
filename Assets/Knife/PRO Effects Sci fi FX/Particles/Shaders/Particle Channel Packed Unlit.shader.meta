@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 895b2f1ffab5108428b6e73de20b5448
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 176115
+  packageName: 'PRO Effects: Sci-fi Shooter FX'
+  packageVersion: 1.2
+  assetPath: Assets/Knife/PRO Effects Sci fi FX/Particles/Shaders/Particle Channel Packed Unlit.shader
+  uploadId: 718472
