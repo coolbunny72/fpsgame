@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f88239865da4c79468e051ceb78c0317
+timeCreated: 1472113426
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 88937
+  packageName: Combat Systems-Constructor
+  packageVersion: 1.9
+  assetPath: Assets/Combat Systems-Constructor/Demo_Simple_Game/Materials/ShockWaveParticle.mat
+  uploadId: 337163

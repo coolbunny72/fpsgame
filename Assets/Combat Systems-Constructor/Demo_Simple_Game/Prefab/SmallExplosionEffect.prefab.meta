@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ecdd96beb7f93494880c052dfccf9dc1
+timeCreated: 1473254700
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 88937
+  packageName: Combat Systems-Constructor
+  packageVersion: 1.9
+  assetPath: Assets/Combat Systems-Constructor/Demo_Simple_Game/Prefab/SmallExplosionEffect.prefab
+  uploadId: 337163
