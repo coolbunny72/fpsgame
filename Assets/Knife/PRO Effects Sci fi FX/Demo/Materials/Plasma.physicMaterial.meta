@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f549449e6dec0b040b89e40eb2ebda5a
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 13400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 176115
+  packageName: 'PRO Effects: Sci-fi Shooter FX'
+  packageVersion: 1.2
+  assetPath: Assets/Knife/PRO Effects Sci fi FX/Demo/Materials/Plasma.physicMaterial
+  uploadId: 718472
