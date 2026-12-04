@@ -114,6 +114,7 @@ namespace FPSGame
 
             // After Awake disabled leftover scene particles — spawn weather for this round.
             WeatherEffects.ApplyForRound(CurrentRound);
+            BackgroundMusic.Play(BackgroundMusicContext.Round);
             BeginMissionBriefing();
         }
 

@@ -64,27 +64,16 @@ namespace FPSGame
             if (FindAnyObjectByType<AudioListener>() == null && Camera.main != null)
                 Camera.main.gameObject.AddComponent<AudioListener>();
 
-            var source = GetComponent<AudioSource>();
-            if (source == null)
+            // Stop any leftover AudioSource on the menu object (old hardcoded track).
+            var legacy = GetComponent<AudioSource>();
+            if (legacy != null)
             {
-                source = gameObject.AddComponent<AudioSource>();
-                source.volume = 0.125f;
+                legacy.Stop();
+                legacy.clip = null;
+                legacy.playOnAwake = false;
             }
-            if (source.clip == null) source.clip = RoundMusic();
-            source.loop = true;
-            source.playOnAwake = true;
-            source.spatialBlend = 0f;
-            source.mute = false;
-            if (source.clip != null && !source.isPlaying) source.Play();
-        }
 
-        static AudioClip RoundMusic()
-        {
-#if UNITY_EDITOR
-            return UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/SciFi Warehouse Kit/Demo/Audio/Music/synthtrack.wav");
-#else
-            return null;
-#endif
+            BackgroundMusic.Play(BackgroundMusicContext.MainMenu);
         }
 
         static void HideShowcaseRobot()
