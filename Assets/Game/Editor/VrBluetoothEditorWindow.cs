@@ -14,32 +14,13 @@ namespace FPSGame.EditorTools
         bool m_IrTouch;
         bool m_Loaded;
 
-        [MenuItem("FPSGame/VR & Bluetooth", priority = 10)]
+        [MenuItem("FPSGame/VR Bluetooth IR_Frame", priority = 10)]
         public static void Open()
         {
-            var window = GetWindow<VrBluetoothEditorWindow>("Device Toggles");
+            var window = GetWindow<VrBluetoothEditorWindow>("VR Bluetooth IR_Frame");
             window.minSize = new Vector2(300f, 240f);
             window.RefreshFromConfig();
             window.Show();
-        }
-
-        /// <summary>Quick toggle for round-game IR remapping (config.json → irTouch). Does not open any scene.</summary>
-        [MenuItem("FPSGame/IR Touch Frame Events", priority = 11)]
-        public static void ToggleIrTouchFromMenu()
-        {
-            var config = GameConfig.Load();
-            if (config == null) return;
-            config.irTouch = !config.irTouch;
-            GameConfig.Save(config);
-            Debug.Log($"[FPSGame] IR touch frame events {(config.irTouch ? "ENABLED" : "DISABLED")} for round games (config.json). Calibration scene was not opened.");
-        }
-
-        [MenuItem("FPSGame/IR Touch Frame Events", priority = 11, validate = true)]
-        public static bool ToggleIrTouchFromMenuValidate()
-        {
-            var config = GameConfig.Load();
-            Menu.SetChecked("FPSGame/IR Touch Frame Events", config != null && config.irTouch);
-            return true;
         }
 
         void OnEnable() => RefreshFromConfig();
