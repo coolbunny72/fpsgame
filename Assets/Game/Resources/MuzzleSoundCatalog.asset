@@ -15,19 +15,19 @@ MonoBehaviour:
   entries:
   - muzzleType: FX_Handgun01_Muzzle
     fireClip: {fileID: 8300000, guid: 428b58822adc04a4daeda3234961a885, type: 3}
-    impactClip: {fileID: 8300000, guid: faffdd8f601e44542bbd05368f798543, type: 3}
+    impactClip: {fileID: 8300000, guid: 3b9e12ffc4bd8b541a659db58c40ebc3, type: 3}
   - muzzleType: FX_Handgun02_Muzzle
     fireClip: {fileID: 8300000, guid: 6ac8c80ba3ebf2a48b6192b005975471, type: 3}
-    impactClip: {fileID: 8300000, guid: faffdd8f601e44542bbd05368f798543, type: 3}
+    impactClip: {fileID: 8300000, guid: 7819e3b1e3b8a1c4384de3bfbf343e1b, type: 3}
   - muzzleType: FX_Handgun03_Muzzle
     fireClip: {fileID: 8300000, guid: 27118e6ad28adab4b89d1b007a6b2def, type: 3}
-    impactClip: {fileID: 8300000, guid: faffdd8f601e44542bbd05368f798543, type: 3}
+    impactClip: {fileID: 8300000, guid: b854de1bd849f9042a7034937c6b6425, type: 3}
   - muzzleType: FX_Handgun04_Muzzle
     fireClip: {fileID: 8300000, guid: b8adb93cb62b376439c6de4ac46f48e7, type: 3}
-    impactClip: {fileID: 8300000, guid: faffdd8f601e44542bbd05368f798543, type: 3}
+    impactClip: {fileID: 8300000, guid: 7819e3b1e3b8a1c4384de3bfbf343e1b, type: 3}
   - muzzleType: FX_Boss_Muzzle
     fireClip: {fileID: 8300000, guid: 616fa3232165dff40a0fa829202d64a9, type: 3}
-    impactClip: {fileID: 8300000, guid: faffdd8f601e44542bbd05368f798543, type: 3}
+    impactClip: {fileID: 8300000, guid: 7819e3b1e3b8a1c4384de3bfbf343e1b, type: 3}
   - muzzleType: FX_Player_Muzzle
-    fireClip: {fileID: 8300000, guid: 3e1408471eb2ea944b49bd81112efcb6, type: 3}
+    fireClip: {fileID: 8300000, guid: 431e27320485a2442a62118195a9de6f, type: 3}
     impactClip: {fileID: 8300000, guid: faffdd8f601e44542bbd05368f798543, type: 3}
