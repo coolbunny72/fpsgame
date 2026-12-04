@@ -1698,8 +1698,18 @@ namespace FPSGame
 
             float reportDamage = GameConfig.Current.ScaleEnemyAttack(Stats.bulletDamage);
             if (m_Player.IsExposed) CombatCamera.ReportAttack(this, willHit ? reportDamage : reportDamage * 0.5f);
-            ShotAudio.PlayEnemyFire(lastOrigin, ResolveEnemyShotKind(), isBoss ? 1f : 0.9f);
+            ShotAudio.PlayEnemyFire(
+                lastOrigin,
+                ResolveMuzzleTypeKey(),
+                ResolveEnemyShotKind(),
+                isBoss ? 1f : 0.9f);
             TriggerGunFireAnimators();
+        }
+
+        /// <summary>Prefab name used by MuzzleSoundCatalog (e.g. FX_Handgun01_Muzzle).</summary>
+        public string ResolveMuzzleTypeKey()
+        {
+            return muzzleFlashPrefab != null ? muzzleFlashPrefab.name : null;
         }
 
         /// <summary>Shared miss landing for normal enemies (one spot per burst).</summary>

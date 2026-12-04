@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbffa16b91c09f6439d0b72062515707, type: 3}
+  m_Name: MuzzleSoundCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::FPSGame.MuzzleSoundCatalog
+  entries:
+  - muzzleType: FX_Handgun01_Muzzle
+    fireClip: {fileID: 8300000, guid: 428b58822adc04a4daeda3234961a885, type: 3}
+    impactClip: {fileID: 8300000, guid: faffdd8f601e44542bbd05368f798543, type: 3}
+  - muzzleType: FX_Handgun02_Muzzle
+    fireClip: {fileID: 8300000, guid: 6ac8c80ba3ebf2a48b6192b005975471, type: 3}
+    impactClip: {fileID: 8300000, guid: faffdd8f601e44542bbd05368f798543, type: 3}
+  - muzzleType: FX_Handgun03_Muzzle
+    fireClip: {fileID: 8300000, guid: 27118e6ad28adab4b89d1b007a6b2def, type: 3}
+    impactClip: {fileID: 8300000, guid: faffdd8f601e44542bbd05368f798543, type: 3}
+  - muzzleType: FX_Handgun04_Muzzle
+    fireClip: {fileID: 8300000, guid: b8adb93cb62b376439c6de4ac46f48e7, type: 3}
+    impactClip: {fileID: 8300000, guid: faffdd8f601e44542bbd05368f798543, type: 3}
+  - muzzleType: FX_Boss_Muzzle
+    fireClip: {fileID: 8300000, guid: 616fa3232165dff40a0fa829202d64a9, type: 3}
+    impactClip: {fileID: 8300000, guid: faffdd8f601e44542bbd05368f798543, type: 3}
+  - muzzleType: FX_Player_Muzzle
+    fireClip: {fileID: 8300000, guid: 3e1408471eb2ea944b49bd81112efcb6, type: 3}
+    impactClip: {fileID: 8300000, guid: faffdd8f601e44542bbd05368f798543, type: 3}

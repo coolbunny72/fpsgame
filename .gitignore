@@ -1,3 +1,7 @@
+# [.] Directories
+.cursor/
+.plastic/
+
 # Unity generated
 [Ll]ibrary/
 [Tt]emp/

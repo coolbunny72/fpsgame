@@ -101,6 +101,20 @@ namespace FPSGame
             }
         }
 
+        public static AudioClip ClipForMuzzleFire(string muzzleType, EnemyShotKind fallback = EnemyShotKind.Robot)
+        {
+            var catalog = MuzzleSoundCatalog.Current;
+            var clip = catalog != null ? catalog.GetFireClip(muzzleType) : null;
+            return clip != null ? clip : ClipForEnemyShot(fallback);
+        }
+
+        public static AudioClip ClipForMuzzleImpact(string muzzleType)
+        {
+            var catalog = MuzzleSoundCatalog.Current;
+            var clip = catalog != null ? catalog.GetImpactClip(muzzleType) : null;
+            return clip != null ? clip : Explosion;
+        }
+
         /// <summary>2D player muzzle report (always clear in first-person).</summary>
         public static void PlayPlayerFire(float volume = 0.85f)
         {
@@ -116,7 +130,12 @@ namespace FPSGame
         /// <summary>3D bullet impact / hit FX boom at the strike point.</summary>
         public static void PlayBulletHit(Vector3 position, float volume = 0.75f)
         {
-            PlayAtPoint(Explosion, position, Mathf.Clamp01(volume), minDistance: 6f, maxDistance: 45f);
+            PlayBulletHit(position, null, volume);
+        }
+
+        public static void PlayBulletHit(Vector3 position, string muzzleType, float volume = 0.75f)
+        {
+            PlayAtPoint(ClipForMuzzleImpact(muzzleType), position, Mathf.Clamp01(volume), minDistance: 6f, maxDistance: 45f);
         }
 
         /// <summary>3D enemy / boss muzzle report at the barrel.</summary>
@@ -127,8 +146,16 @@ namespace FPSGame
 
         public static void PlayEnemyFire(Vector3 position, EnemyShotKind kind, float volume = 0.9f)
         {
-            bool heavy = kind == EnemyShotKind.Boss;
-            PlayAtPoint(ClipForEnemyShot(kind), position, Mathf.Clamp01(volume), minDistance: heavy ? 12f : 8f, maxDistance: 55f);
+            PlayEnemyFire(position, null, kind, volume);
+        }
+
+        public static void PlayEnemyFire(Vector3 position, string muzzleType, EnemyShotKind fallbackKind, float volume = 0.9f)
+        {
+            bool heavy = fallbackKind == EnemyShotKind.Boss
+                || (!string.IsNullOrEmpty(muzzleType)
+                    && muzzleType.IndexOf("Boss", System.StringComparison.OrdinalIgnoreCase) >= 0);
+            PlayAtPoint(ClipForMuzzleFire(muzzleType, fallbackKind), position, Mathf.Clamp01(volume),
+                minDistance: heavy ? 12f : 8f, maxDistance: 55f);
         }
 
         /// <summary>3D boom at a world point (self-destruct, drone, boss death).</summary>

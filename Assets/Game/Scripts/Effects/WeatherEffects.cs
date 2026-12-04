@@ -100,12 +100,16 @@ namespace FPSGame
             if (m_SnowRoot != null) m_SnowRoot.localPosition = new Vector3(0f, 10f, 0f);
             if (m_FogRoot != null) m_FogRoot.localPosition = new Vector3(0f, 1.6f, 0f);
 
-            // Cloud local +Z tracks look yaw so the forward-biased deck stays in front of the player.
+            // Local +Z follows look yaw so rain/snow/clouds stay mostly in front of the camera,
+            // with only a small rear pocket around the user.
+            var cam = m_Camera != null ? m_Camera.transform : m_Player;
+            var yaw = Quaternion.Euler(0f, cam.eulerAngles.y, 0f);
+            if (m_RainRoot != null) m_RainRoot.rotation = yaw;
+            if (m_SnowRoot != null) m_SnowRoot.rotation = yaw;
             if (m_CloudRoot != null)
             {
-                var cam = m_Camera != null ? m_Camera.transform : m_Player;
                 m_CloudRoot.localPosition = Vector3.zero;
-                m_CloudRoot.rotation = Quaternion.Euler(0f, cam.eulerAngles.y, 0f);
+                m_CloudRoot.rotation = yaw;
             }
 
             TickCloudDrift();
@@ -344,21 +348,23 @@ namespace FPSGame
         {
             var root = EnsureRoot(ref m_RainRoot, "RainField");
             m_RainEmitters.Clear();
-            // Dense field + wide scatter so rain reads as volume, not sparse white blobs.
-            float rate = HeavyRate(32f, heaviness);
+            // Dense field mostly ahead of the camera; small rear pad around the user.
+            float rate = HeavyRate(52f, heaviness);
             var drop = RainDrop();
             m_RainScatterRadius = 4.2f;
 
-            const int grid = 13;
-            const float spacing = 4.8f;
+            const int grid = 15;
+            const float spacing = 4.2f;
+            const float rearPad = 8f;
             float half = (grid - 1) * 0.5f;
+            float forwardBias = half * spacing - rearPad;
             for (int z = 0; z < grid; z++)
             for (int x = 0; x < grid; x++)
             {
                 var vfx = CreateVfx(root, $"Rain_{x}_{z}", "VFX/Weather_Rain");
                 if (vfx == null) continue;
                 float lx = (x - half) * spacing + (Hash01(x, z, 1) - 0.5f) * spacing * 0.7f;
-                float lz = (z - half) * spacing + (Hash01(x, z, 2) - 0.5f) * spacing * 0.7f;
+                float lz = (z - half) * spacing + forwardBias + (Hash01(x, z, 2) - 0.5f) * spacing * 0.7f;
                 float ly = (Hash01(x, z, 3) - 0.5f) * 2.5f;
                 vfx.transform.localPosition = new Vector3(lx, ly, lz);
                 m_RainEmitters.Add(vfx);
@@ -386,20 +392,22 @@ namespace FPSGame
         void BuildSnowInView(float heaviness)
         {
             var root = EnsureRoot(ref m_SnowRoot, "SnowField");
-            float rate = HeavyRate(14f, heaviness);
+            float rate = HeavyRate(28f, heaviness);
             var flake = SoftDisc();
 
-            // ~55m snowfall volume — small flakes across the battlefield.
-            const int grid = 9;
-            const float spacing = 7f;
+            // Dense snowfall mostly ahead of the camera; small rear pad around the user.
+            const int grid = 11;
+            const float spacing = 5.8f;
+            const float rearPad = 8f;
             float half = (grid - 1) * 0.5f;
+            float forwardBias = half * spacing - rearPad;
             for (int z = 0; z < grid; z++)
             for (int x = 0; x < grid; x++)
             {
                 var vfx = CreateVfx(root, $"Snow_{x}_{z}", "VFX/Weather_Snow");
                 if (vfx == null) continue;
                 float lx = (x - half) * spacing + (Hash01(x, z, 4) - 0.5f) * spacing * 0.4f;
-                float lz = (z - half) * spacing + (Hash01(x, z, 5) - 0.5f) * spacing * 0.4f;
+                float lz = (z - half) * spacing + forwardBias + (Hash01(x, z, 5) - 0.5f) * spacing * 0.4f;
                 vfx.transform.localPosition = new Vector3(lx, (Hash01(x, z, 6) - 0.5f) * 2f, lz);
                 ConfigureWeatherVfx(
                     vfx,
@@ -422,37 +430,39 @@ namespace FPSGame
         {
             var root = EnsureRoot(ref m_CloudRoot, "CloudField");
             m_CloudDrifts.Clear();
-            float rate = HeavyRate(5.5f, heaviness);
+            float rate = HeavyRate(2.2f, heaviness);
             var puff = CloudPuff();
-            float alpha = Mathf.Lerp(0.5f, 0.88f, heaviness);
+            float alpha = Mathf.Lerp(0.35f, 0.62f, heaviness);
 
-            // Mostly in front of the player (local +Z). Height > ~2.5 floors (~11m+).
-            int count = Mathf.RoundToInt(Mathf.Lerp(26f, 48f, heaviness));
+            // Sparse cloud deck — fewer, more spaced puffs mostly ahead of the player.
+            int count = Mathf.RoundToInt(Mathf.Lerp(8f, 16f, heaviness));
             for (int i = 0; i < count; i++)
             {
                 var vfx = CreateVfx(root, $"Cloud_{i}", "VFX/Weather_Clouds");
                 if (vfx == null) continue;
 
                 float height01 = Hash01(i, 23, 9);
-                float height = Mathf.Lerp(12f, 28f, height01); // ~4–9 floors
+                float height = Mathf.Lerp(14f, 30f, height01); // ~4–9 floors
 
                 Vector3 home;
-                if (Hash01(i, 17, 7) < 0.88f)
+                if (Hash01(i, 17, 7) < 0.82f)
                 {
-                    // Forward hemisphere: wide fan ahead of the camera.
-                    float yaw = (Hash01(i, 19, 8) - 0.5f) * 130f * Mathf.Deg2Rad;
-                    float dist = Mathf.Lerp(8f, 52f, Mathf.Sqrt(Hash01(i, 29, 10)));
+                    // Forward fan ahead of the camera (local +Z).
+                    float yaw = (Hash01(i, 19, 8) - 0.5f) * 120f * Mathf.Deg2Rad;
+                    float dist = Mathf.Lerp(10f, 56f, Mathf.Sqrt(Hash01(i, 29, 10)));
                     home = new Vector3(Mathf.Sin(yaw) * dist, height, Mathf.Cos(yaw) * dist);
                 }
                 else
                 {
-                    // Small minority behind / to the sides for sky fill.
-                    float yaw = (120f + Hash01(i, 31, 11) * 120f) * Mathf.Deg2Rad * (Hash01(i, 37, 12) < 0.5f ? 1f : -1f);
-                    float dist = Mathf.Lerp(10f, 36f, Hash01(i, 41, 13));
+                    // Small near-rear pocket around the user — not a deep field behind the camera.
+                    float yaw = (150f + Hash01(i, 31, 11) * 60f) * Mathf.Deg2Rad
+                                * (Hash01(i, 37, 12) < 0.5f ? 1f : -1f);
+                    float dist = Mathf.Lerp(3f, 9f, Hash01(i, 41, 13));
                     home = new Vector3(Mathf.Sin(yaw) * dist, height, Mathf.Cos(yaw) * dist);
                 }
-                home.x += (Hash01(i, 43, 14) - 0.5f) * 6f;
-                home.z += (Hash01(i, 47, 15) - 0.5f) * 4f;
+                home.x += (Hash01(i, 43, 14) - 0.5f) * 4f;
+                home.z += (Hash01(i, 47, 15) - 0.5f) * 2f;
+                if (home.z < -9f) home.z = -9f;
                 vfx.transform.localPosition = home;
 
                 float dirAng = Hash01(i, 53, 16) * Mathf.PI * 2f;
@@ -476,15 +486,15 @@ namespace FPSGame
 
                 ConfigureWeatherVfx(
                     vfx,
-                    spawnRate: rate * Mathf.Lerp(0.8f, 1.25f, height01),
-                    life: Mathf.Lerp(12f, 18f, height01),
+                    spawnRate: rate * Mathf.Lerp(0.55f, 0.9f, height01),
+                    life: Mathf.Lerp(10f, 15f, height01),
                     velocity: new Vector3(move * (0.8f + Hash01(i, 71, 20)), 0.02f, move * (0.35f + Hash01(i, 73, 21) * 0.5f)),
                     velocityDiv: 0.45f,
                     force: new Vector3(move * 0.22f, 0f, move * 0.08f),
                     drag: 0.18f,
                     texture: puff,
                     color: color,
-                    size: Mathf.Lerp(11f, 20f, heaviness) * (0.75f + Hash01(i, 79, 22) * 0.6f),
+                    size: Mathf.Lerp(9f, 15f, heaviness) * (0.75f + Hash01(i, 79, 22) * 0.55f),
                     angle: new Vector2(-18f, 18f),
                     softFade: 1.2f,
                     bounds: new Vector3(40f, 28f, 40f));

@@ -109,9 +109,9 @@ namespace FPSGame
                 // Laser visual already played — apply damage; cover may still block it.
                 m_Spent = true;
                 m_GuaranteedHit.Health.TakeDamage(m_Damage);
-                ShotAudio.PlayBulletHit(transform.position, ResolveImpactHitVolume());
-                return;
-            }
+            ShotAudio.PlayBulletHit(transform.position, ResolveMuzzleTypeKey(), ResolveImpactHitVolume());
+            return;
+        }
 
             float maxDist = 400f;
             foreach (var behaviour in GetComponentsInChildren<MonoBehaviour>(true))
@@ -292,9 +292,14 @@ namespace FPSGame
             // Use only the Knife demo explosion wired on the projectile — not the tinted FX_Handgun*_Impact overlays.
             TriggerKnifeExplosion(explodeAt);
             // Authored Knife impact prefabs have no AudioSource — always play a hit boom (ground, cover, player).
-            ShotAudio.PlayBulletHit(explodeAt, ResolveImpactHitVolume());
+            ShotAudio.PlayBulletHit(explodeAt, ResolveMuzzleTypeKey(), ResolveImpactHitVolume());
             StopKnifeProjectile();
             Destroy(gameObject, 0.05f);
+        }
+
+        string ResolveMuzzleTypeKey()
+        {
+            return m_Owner != null ? m_Owner.ResolveMuzzleTypeKey() : null;
         }
 
         float ResolveImpactHitVolume()

@@ -16,6 +16,9 @@ namespace FPSGame
         RoundEntry _selectedRound;
         bool _departing;
         UnityEngine.InputSystem.InputAction _backAction;
+        GameObject _menuFrame;
+        GameObject _bluetoothPanel;
+        LicenseMenuPanel _licensePanel;
 
         void OnEnable()
         {
@@ -134,6 +137,7 @@ namespace FPSGame
             Vector2 frameMin = bluetoothOn ? new Vector2(0.34f, 0.06f) : new Vector2(0.29f, 0.06f);
             Vector2 frameMax = bluetoothOn ? new Vector2(0.82f, 0.94f) : new Vector2(0.71f, 0.94f);
             var frame = TacticalUI.Rect("MenuFrame", root, frameMin, frameMax);
+            _menuFrame = frame.gameObject;
             const float framePpu = 0.6f;
             var frameGlow = Shape(frame, "FrameGlow", MenuArt.Glow, new Color(0.15f, 0.7f, 1f, 0.75f), framePpu, -MenuArt.GlowPad / framePpu);
             frameGlow.gameObject.AddComponent<MenuGlowPulse>().BaseAlpha = 0.75f;
@@ -168,7 +172,40 @@ namespace FPSGame
 
             // Vibrating-suit pairing (config.json → bluetooth) — left column, no overlap with MenuFrame.
             if (bluetoothOn)
-                BluetoothSuitMenuPanel.Build(root, ButtonFont);
+            {
+                var bluetooth = BluetoothSuitMenuPanel.Build(root, ButtonFont);
+                if (bluetooth != null)
+                    _bluetoothPanel = bluetooth.gameObject;
+            }
+
+            ApplyLicenseGate(root);
+        }
+
+        void ApplyLicenseGate(Transform canvasRoot)
+        {
+            if (LicenseManager.IsLicensed)
+            {
+                SetMainMenuVisible(true);
+                return;
+            }
+
+            SetMainMenuVisible(false);
+            _licensePanel = LicenseMenuPanel.Build(canvasRoot, ButtonFont, OnLicenseUnlocked);
+        }
+
+        void OnLicenseUnlocked()
+        {
+            SetMainMenuVisible(true);
+            if (_licensePanel != null)
+                _licensePanel.gameObject.SetActive(false);
+        }
+
+        void SetMainMenuVisible(bool visible)
+        {
+            if (_menuFrame != null)
+                _menuFrame.SetActive(visible);
+            if (_bluetoothPanel != null)
+                _bluetoothPanel.SetActive(visible);
         }
 
         static void SoftenBackground()

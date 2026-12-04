@@ -230,7 +230,8 @@ namespace FPSGame
             }
 
             // Impact VFX prefabs are silent — always play a hit boom at the strike point.
-            ShotAudio.PlayBulletHit(point, 0.72f);
+            string muzzleType = m_Owner != null ? m_Owner.ResolveMuzzleTypeKey() : null;
+            ShotAudio.PlayBulletHit(point, muzzleType, 0.72f);
         }
     }
 }

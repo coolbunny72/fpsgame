@@ -37,12 +37,12 @@ MonoBehaviour:
     weatherSnow: 0
     weatherSnowIntensity: 0.55
     weatherRain: 1
-    weatherRainIntensity: 0.4
+    weatherRainIntensity: 0.6
     weatherRainAudio: 1
-    weatherDarkClouds: 0
-    weatherCloudIntensity: 0.3
+    weatherDarkClouds: 1
+    weatherCloudIntensity: 0.7
     weatherFog: 0
-    weatherFogIntensity: 0.121
+    weatherFogIntensity: 0.1
   - zoneId: Zone 2
     description: Industrial map assault. Defeat the commander.
     displayName: Round 1
