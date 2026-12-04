@@ -79,7 +79,21 @@ namespace FPSGame
             var c = fadeColor;
             c.a = a;
             m_Overlay.color = c;
-            m_Overlay.raycastTarget = a > 0.01f;
+            // Only block while fading — otherwise the IR calibration scene cannot receive clicks.
+            bool blocking = a > 0.01f;
+            m_Overlay.raycastTarget = blocking;
+            if (m_Canvas != null)
+            {
+                var raycaster = m_Canvas.GetComponent<GraphicRaycaster>();
+                if (raycaster != null)
+                    raycaster.enabled = blocking;
+            }
+        }
+
+        /// <summary>Force the fade overlay to stop blocking input (used by utility scenes).</summary>
+        public void ReleaseInputBlock()
+        {
+            SetAlpha(0f);
         }
 
         public void FadeToScene(string sceneName, float fadeOutSeconds = -1f, float fadeInSeconds = -1f)

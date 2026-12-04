@@ -46,6 +46,19 @@ namespace FPSGame
                 yield break;
             }
 
+#if UNITY_EDITOR
+            // Editor Play Mode fallback when the scene asset exists but isn't streamed yet.
+            string editorPath = ResolveEditorScenePath(key);
+            if (!string.IsNullOrEmpty(editorPath))
+            {
+                var op = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
+                    editorPath,
+                    new LoadSceneParameters(LoadSceneMode.Single));
+                while (op != null && !op.isDone) yield return null;
+                yield break;
+            }
+#endif
+
             string address = ResolveAddressableKey(key);
             if (string.IsNullOrEmpty(address))
             {
@@ -117,5 +130,19 @@ namespace FPSGame
             if (key.Contains("/")) return System.IO.Path.GetFileNameWithoutExtension(key);
             return key;
         }
+
+#if UNITY_EDITOR
+        static string ResolveEditorScenePath(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            key = key.Replace('\\', '/');
+            if (key.EndsWith(".unity", System.StringComparison.OrdinalIgnoreCase) && System.IO.File.Exists(key))
+                return key;
+            string name = SceneNameFromKey(key);
+            if (string.IsNullOrEmpty(name)) return null;
+            string path = "Assets/Game/Scenes/" + name + ".unity";
+            return System.IO.File.Exists(path) ? path : null;
+        }
+#endif
     }
 }

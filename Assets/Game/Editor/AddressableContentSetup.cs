@@ -48,11 +48,15 @@ namespace FPSGame.EditorTools
                     added++;
             }
 
-            // Only Main Menu stays in the player data file.
-            EditorBuildSettings.scenes = new[]
+            // Utility scenes stay in the player data file; rounds ship as Addressables.
+            IrTouchCalibrationSceneSetup.EnsureScene(openAfterCreate: false);
+            var buildScenes = new List<EditorBuildSettingsScene>
             {
                 new EditorBuildSettingsScene(MainMenuScenePath, true)
             };
+            if (File.Exists(IrTouchCalibrationSceneSetup.ScenePath))
+                buildScenes.Add(new EditorBuildSettingsScene(IrTouchCalibrationSceneSetup.ScenePath, true));
+            EditorBuildSettings.scenes = buildScenes.ToArray();
 
             EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssets();

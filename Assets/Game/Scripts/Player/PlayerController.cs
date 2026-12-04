@@ -134,7 +134,8 @@ namespace FPSGame
 
             if (weapon != null)
             {
-                if (mouse != null) weapon.AimScreenPosition = mouse.position.ReadValue();
+                if (mouse != null)
+                    weapon.AimScreenPosition = IrTouchCalibration.MapScreenPoint(mouse.position.ReadValue());
                 weapon.TriggerHeld = fireHeld && IsExposed;
                 weapon.Lowered = State == PlayerState.Idle;
             }

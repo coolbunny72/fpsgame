@@ -101,6 +101,8 @@ namespace FPSGame
         Transform m_DroneBasicBody;
         bool m_MuzzleCalibrated;
         bool m_DeathPoseLocked;
+        /// <summary>Die clip chosen for this death (may be a random variant of <see cref="dieState"/>).</summary>
+        string m_ActiveDieState;
         bool m_DidDetonate;
         float m_NextBurstPauseScale = 1f;
 
@@ -979,12 +981,44 @@ namespace FPSGame
 
         void HoldDeathOnFirstClip()
         {
-            if (m_DeathPoseLocked || m_Animator == null || string.IsNullOrEmpty(dieState)) return;
+            string hold = !string.IsNullOrEmpty(m_ActiveDieState) ? m_ActiveDieState : dieState;
+            if (m_DeathPoseLocked || m_Animator == null || string.IsNullOrEmpty(hold)) return;
             var state = m_Animator.GetCurrentAnimatorStateInfo(0);
-            if (!state.IsName(dieState) || state.normalizedTime < 0.98f) return;
-            m_Animator.Play(dieState, 0, 0.99f);
+            if (!state.IsName(hold) || state.normalizedTime < 0.98f) return;
+            m_Animator.Play(hold, 0, 0.99f);
             m_Animator.speed = 0f;
             m_DeathPoseLocked = true;
+        }
+
+        /// <summary>
+        /// Picks among numbered die clips that exist on the animator (e.g. Dead1–Dead4, ACS_Dead1–4).
+        /// Falls back to <see cref="dieState"/> when no numbered family is found.
+        /// </summary>
+        string ResolveDieStateForPlayback()
+        {
+            if (string.IsNullOrEmpty(dieState)) return dieState;
+
+            int end = dieState.Length - 1;
+            while (end >= 0 && char.IsDigit(dieState[end])) end--;
+            bool hasTrailingNumber = end < dieState.Length - 1 && end >= 0;
+            if (!hasTrailingNumber)
+                return dieState;
+
+            string prefix = dieState.Substring(0, end + 1);
+            // Collect Dead1..DeadN / ACS_Dead1..N that the controller actually has.
+            var options = new System.Collections.Generic.List<string>(4);
+            for (int n = 1; n <= 8; n++)
+            {
+                string name = prefix + n;
+                if (HasAnimState(name))
+                    options.Add(name);
+            }
+
+            if (options.Count == 0)
+                return dieState;
+            if (options.Count == 1)
+                return options[0];
+            return options[Random.Range(0, options.Count)];
         }
 
         IEnumerator SelfDestructBrain()
@@ -1987,16 +2021,18 @@ namespace FPSGame
                 SpawnDeathExplosion();
             // Play the fall once. The handgun controller exits die_back_rest into a second death clip;
             // LateUpdate freezes the pose at the end of the first clip so that transition never starts.
+            // Numbered die clips (Dead1–4 / ACS_Dead1–4): pick one at random per kill.
+            m_ActiveDieState = ResolveDieStateForPlayback();
             // Scheduled mechs: snap into death (no cross-fade) so they don't keep walking after the kill.
-            if (isRoundScheduled && m_Animator != null && !string.IsNullOrEmpty(dieState))
+            if (isRoundScheduled && m_Animator != null && !string.IsNullOrEmpty(m_ActiveDieState))
             {
-                m_CurrentAnim = dieState;
-                m_Animator.Play(dieState, 0, 0f);
+                m_CurrentAnim = m_ActiveDieState;
+                m_Animator.Play(m_ActiveDieState, 0, 0f);
                 m_Animator.Update(0f);
             }
             else
             {
-                Play(dieState);
+                Play(m_ActiveDieState);
             }
             Died?.Invoke(this);
             float despawn = explodeOnDeath

@@ -167,8 +167,9 @@ namespace FPSGame
             SectionLabel(frame, "ROUNDS", new Vector2(0.08f, 0.62f), new Vector2(0.92f, 0.67f));
             _roundRoot = ScrollList(frame, "Rounds", new Vector2(0.06f, 0.2f), new Vector2(0.94f, 0.615f));
 
-            _play = MenuButton("Play", frame, "PLAY", new Vector2(0.08f, 0.055f), new Vector2(0.6f, 0.15f), Deploy, true, MenuArt.Play, 30f).GetComponent<UnityEngine.UI.Button>();
-            MenuButton("Quit", frame, "QUIT", new Vector2(0.64f, 0.055f), new Vector2(0.92f, 0.15f), QuitGame, false, MenuArt.Exit, 22f);
+            _play = MenuButton("Play", frame, "PLAY", new Vector2(0.08f, 0.055f), new Vector2(0.54f, 0.15f), Deploy, true, MenuArt.Play, 28f).GetComponent<UnityEngine.UI.Button>();
+            MenuButton("IrFrame", frame, "", new Vector2(0.59f, 0.055f), new Vector2(0.73f, 0.15f), OpenIrTouchCalibration, false, MenuArt.Target, 26f);
+            MenuButton("Quit", frame, "", new Vector2(0.78f, 0.055f), new Vector2(0.92f, 0.15f), QuitGame, false, MenuArt.Exit, 26f);
 
             // Vibrating-suit pairing (config.json → bluetooth) — left column, no overlap with MenuFrame.
             if (bluetoothOn)
@@ -282,24 +283,33 @@ namespace FPSGame
             button.onClick.AddListener(UiClick.Play);
             if (callback != null) button.onClick.AddListener(callback);
 
-            var label = TacticalUI.Label("Label", rect, text, fontSize, ButtonFont, Color.white, Vector2.zero, Vector2.one, TMPro.TextAlignmentOptions.Center);
+            bool iconOnly = string.IsNullOrEmpty(text);
+            var label = TacticalUI.Label("Label", rect, iconOnly ? "" : text, fontSize, ButtonFont, Color.white, Vector2.zero, Vector2.one, TMPro.TextAlignmentOptions.Center);
             label.fontStyle = TMPro.FontStyles.Bold;
             label.characterSpacing = 2.5f;
             label.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
             label.overflowMode = TMPro.TextOverflowModes.Overflow;
+            label.gameObject.SetActive(!iconOnly);
 
             UnityEngine.UI.Image iconImage = null;
             if (icon != null)
             {
-                float iconSize = Mathf.Round(fontSize * 1.3f);
-                const float gap = 12f;
-                float textWidth = label.GetPreferredValues(text).x;
-                label.margin = new Vector4(iconSize + gap, 0f, 0f, 0f);
+                float iconSize = Mathf.Round(fontSize * (iconOnly ? 1.15f : 1.3f));
                 iconImage = TacticalUI.Box("Icon", rect, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Color.white);
                 iconImage.sprite = icon;
                 iconImage.preserveAspect = true;
                 iconImage.rectTransform.sizeDelta = new Vector2(iconSize, iconSize);
-                iconImage.rectTransform.anchoredPosition = new Vector2(-(iconSize + gap + textWidth) * 0.5f + iconSize * 0.5f, 0f);
+                if (iconOnly)
+                {
+                    iconImage.rectTransform.anchoredPosition = Vector2.zero;
+                }
+                else
+                {
+                    const float gap = 12f;
+                    float textWidth = label.GetPreferredValues(text).x;
+                    label.margin = new Vector4(iconSize + gap, 0f, 0f, 0f);
+                    iconImage.rectTransform.anchoredPosition = new Vector2(-(iconSize + gap + textWidth) * 0.5f + iconSize * 0.5f, 0f);
+                }
             }
 
             var choice = rect.gameObject.AddComponent<MenuChoice>();
@@ -477,6 +487,27 @@ namespace FPSGame
             _play.interactable = false;
             string scene = string.IsNullOrEmpty(_selectedRound.sceneName) ? _selectedRound.scenePath : _selectedRound.sceneName;
             SceneFader.Ensure().FadeToScene(scene);
+        }
+
+        void OpenIrTouchCalibration()
+        {
+            if (_departing) return;
+
+            string key = null;
+            if (SceneLoad.IsAvailable(IrTouchCalibration.SceneName))
+                key = IrTouchCalibration.SceneName;
+            else if (SceneLoad.IsAvailable(IrTouchCalibration.ScenePath))
+                key = IrTouchCalibration.ScenePath;
+
+            if (string.IsNullOrEmpty(key))
+            {
+                Debug.LogWarning("[FPSGame] IR Touch calibration scene is not in Build Settings. Use FPSGame → Ensure IR Touch Calibration Scene.");
+                return;
+            }
+
+            _departing = true;
+            Debug.Log($"[FPSGame] Opening IR Touch scene via '{key}'");
+            SceneFader.Ensure().FadeToScene(key);
         }
 
         static void Clear(Transform root)

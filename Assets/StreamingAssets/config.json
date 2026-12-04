@@ -92,6 +92,7 @@
     "vr": false,
     "bluetooth": false,
     "bluetoothSimulate": false,
+    "irTouch": false,
     "enemyAttackMultiplier": 0.699999988079071,
     "bossHitCounts": [
         {
