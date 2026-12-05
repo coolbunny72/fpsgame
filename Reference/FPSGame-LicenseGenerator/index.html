@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FPS Game License Key Generator</title>
+  <style>
+    :root {
+      --bg: #071018;
+      --panel: #0c1a24;
+      --line: #1f6f8a;
+      --text: #e7f7ff;
+      --muted: #8bb4c6;
+      --accent: #3ad7ff;
+      --ok: #5dffb0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 500px at 20% -10%, #123247 0%, transparent 55%),
+        radial-gradient(800px 400px at 90% 10%, #0a2a33 0%, transparent 50%),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: min(640px, 100%);
+      background: color-mix(in srgb, var(--panel) 92%, black);
+      border: 1px solid color-mix(in srgb, var(--line) 70%, white 10%);
+      border-radius: 14px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+    }
+    p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #06131c;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(58, 215, 255, 0.18);
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+    .primary {
+      background: linear-gradient(180deg, #49dcff, #1aa7c9);
+      color: #04202a;
+    }
+    .ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .result {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #06131c;
+      border: 1px dashed color-mix(in srgb, var(--line) 80%, white 10%);
+      min-height: 74px;
+    }
+    .result strong {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    #keyOut {
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ok);
+      word-break: break-all;
+      min-height: 1.6em;
+    }
+    .hint {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .error { color: #ff8d7a; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>FPS Game License Key Generator</h1>
+    <p>
+      Enter the machine serial shown on the game license panel
+      (five groups of 4 digits). This page only displays the key — it does not write a file.
+      Save the key yourself as <code>license.key</code> next to the game executable.
+    </p>
+
+    <label for="serial">Serial number</label>
+    <input id="serial" type="text" inputmode="numeric" autocomplete="off"
+           placeholder="1234 5678 9012 3456 7890" maxlength="29" />
+
+    <div class="row">
+      <button class="primary" type="button" id="generateBtn">Generate key</button>
+      <button class="ghost" type="button" id="copyBtn">Copy key</button>
+    </div>
+
+    <div class="result">
+      <strong>License key</strong>
+      <div id="keyOut">—</div>
+    </div>
+    <p class="hint" id="status">Paste or type the serial, then generate.</p>
+  </main>
+
+  <script>
+    // Must stay identical to FPSGame LicenseManager.GenerateKey (C#).
+    const SALT = "FPSW-LIC-K7mQ2pR9xL4n";
+
+    function normalizeDigits(value) {
+      return String(value || "").replace(/\D/g, "");
+    }
+
+    function formatKey(digits) {
+      return (
+        digits.slice(0, 4) + "-" +
+        digits.slice(4, 8) + "-" +
+        digits.slice(8, 12) + "-" +
+        digits.slice(12, 16) + "-" +
+        digits.slice(16, 20)
+      );
+    }
+
+    function u32(n) {
+      return n >>> 0;
+    }
+
+    function generateKey(serialInput) {
+      const digits = normalizeDigits(serialInput);
+      if (digits.length !== 20) {
+        throw new Error("Serial must contain exactly 20 digits (5 × 4).");
+      }
+
+      let h = 2166136261;
+      const input = digits + SALT;
+      for (let i = 0; i < input.length; i++) {
+        h = u32(h ^ input.charCodeAt(i));
+        h = u32(Math.imul(h, 16777619));
+      }
+
+      const parts = [];
+      let x = h;
+      for (let p = 0; p < 5; p++) {
+        x = u32(Math.imul(x, 1664525) + 1013904223);
+        let mix = digits.charCodeAt(p * 4);
+        mix = u32((mix << 8) | digits.charCodeAt(p * 4 + 1));
+        mix = u32((mix << 8) | digits.charCodeAt(p * 4 + 2));
+        mix = u32((mix << 8) | digits.charCodeAt(p * 4 + 3));
+        x = u32(x ^ Math.imul(mix, 2654435761));
+        parts.push(String(x % 10000).padStart(4, "0"));
+      }
+      return parts.join("-");
+    }
+
+    const serialEl = document.getElementById("serial");
+    const keyOut = document.getElementById("keyOut");
+    const status = document.getElementById("status");
+
+    function runGenerate() {
+      try {
+        const key = generateKey(serialEl.value);
+        keyOut.textContent = key;
+        status.textContent = "Copy this key into a license.key file next to the game.";
+        status.classList.remove("error");
+      } catch (err) {
+        keyOut.textContent = "—";
+        status.textContent = err.message || String(err);
+        status.classList.add("error");
+      }
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", runGenerate);
+    serialEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runGenerate();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const key = keyOut.textContent.trim();
+      if (!key || key === "—") {
+        status.textContent = "Generate a key first.";
+        status.classList.add("error");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(key);
+        status.textContent = "Key copied to clipboard.";
+        status.classList.remove("error");
+      } catch {
+        status.textContent = "Could not copy — select the key manually.";
+        status.classList.add("error");
+      }
+    });
+
+    // Live preview once serial is complete.
+    serialEl.addEventListener("input", () => {
+      const digits = normalizeDigits(serialEl.value);
+      if (digits.length === 20) runGenerate();
+    });
+  </script>
+</body>
+</html>

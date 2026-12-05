@@ -40,6 +40,19 @@ namespace FPSGame
         public const string SceneName = "IrTouchCalibration";
         public const string ScenePath = "Assets/Game/Scenes/IrTouchCalibration.unity";
 
+        /// <summary>True when the active scene is the IR frame calibration scene.</summary>
+        public static bool IsActiveScene
+        {
+            get
+            {
+                var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+                if (!scene.IsValid()) return false;
+                if (scene.name == SceneName) return true;
+                var path = scene.path != null ? scene.path.Replace('\\', '/') : string.Empty;
+                return path.EndsWith("/IrTouchCalibration.unity", System.StringComparison.OrdinalIgnoreCase);
+            }
+        }
+
         static readonly string[] CornerLabels =
         {
             "TOP LEFT",

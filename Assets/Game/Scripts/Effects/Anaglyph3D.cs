@@ -48,6 +48,8 @@ namespace FPSGame
         {
             if (!Application.isPlaying) return;
             if (GameConfig.Current == null || !GameConfig.Current.vr) return;
+            // IR calibration needs a clean mono view for corner markers / pointer accuracy.
+            if (IrTouchCalibration.IsActiveScene) return;
 
             var main = Camera.main;
             if (main == null) return;
@@ -58,7 +60,10 @@ namespace FPSGame
 
         void OnEnable()
         {
-            if (!Application.isPlaying || GameConfig.Current == null || !GameConfig.Current.vr)
+            if (!Application.isPlaying
+                || GameConfig.Current == null
+                || !GameConfig.Current.vr
+                || IrTouchCalibration.IsActiveScene)
             {
                 enabled = false;
                 return;
@@ -82,7 +87,10 @@ namespace FPSGame
         /// <summary>Called by <see cref="CombatCamera"/> after the weapon overlay is ready.</summary>
         public void Begin()
         {
-            if (!Application.isPlaying || GameConfig.Current == null || !GameConfig.Current.vr)
+            if (!Application.isPlaying
+                || GameConfig.Current == null
+                || !GameConfig.Current.vr
+                || IrTouchCalibration.IsActiveScene)
                 return;
 
             m_Source = GetComponent<Camera>();

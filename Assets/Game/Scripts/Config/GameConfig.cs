@@ -248,6 +248,8 @@ namespace FPSGame
         public bool bluetooth = false;
         [Tooltip("When true, use offline simulated suits instead of real BLE. Keep false for production hardware.")]
         public bool bluetoothSimulate = false;
+        [Tooltip("Truegear_player WebSocket URL (README_TrueGear_Connection). Used when bluetooth is on and simulate is off.")]
+        public string trueGearWebSocketUrl = "ws://127.0.0.1:18233/v1/tact/";
         [Tooltip("When true, remap gameplay pointer input with the saved IR touch-frame calibration. Calibration scene always works.")]
         public bool irTouch = false;
         [Tooltip("Multiplies every enemy attack (bullets, boss rockets, self-destruct blast). 1 = unchanged.")]

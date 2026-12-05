@@ -75,11 +75,20 @@ namespace FPSGame.Bluetooth
                     return;
                 }
 
-                // Production path is real BLE. Simulation is opt-in only (config.json → bluetoothSimulate).
+                // Production path: TrueGear via Truegear_player WebSocket (README_TrueGear_Connection).
+                // Simulation is opt-in only (config.json → bluetoothSimulate).
                 bool simulate = GameConfig.Current != null && GameConfig.Current.bluetoothSimulate;
-                m_Transport = simulate
-                    ? (IBluetoothSuitTransport)new SimulatedBluetoothSuitTransport()
-                    : new NativeBluetoothSuitTransport();
+                if (simulate)
+                {
+                    m_Transport = new SimulatedBluetoothSuitTransport();
+                }
+                else
+                {
+                    string url = GameConfig.Current != null
+                        ? GameConfig.Current.trueGearWebSocketUrl
+                        : TrueGearProtocol.DefaultWebSocketUrl;
+                    m_Transport = new TrueGearSuitTransport(url);
+                }
                 Debug.Log($"[BluetoothSuit] Transport = {m_Transport.DisplayName} (simulate={simulate})");
             }
             catch (Exception e)
@@ -260,6 +269,12 @@ namespace FPSGame.Bluetooth
             try
             {
                 float norm = maxHealth > 0.01f ? damageAmount / maxHealth : 0.35f;
+                if (m_Transport is TrueGearSuitTransport trueGear)
+                {
+                    _ = SendTrueGearHitSafe(trueGear, norm);
+                    return;
+                }
+
                 var packet = BluetoothSuitProtocol.BuildHitPacket(norm);
                 _ = SendAllSafe(packet);
             }
@@ -274,11 +289,32 @@ namespace FPSGame.Bluetooth
             if (!EnabledByConfig || m_Transport == null) return;
             try
             {
+                if (m_Transport is TrueGearSuitTransport trueGear)
+                {
+                    _ = SendTrueGearTestSafe(trueGear);
+                    return;
+                }
+
                 _ = SendAllSafe(BluetoothSuitProtocol.BuildTestPacket());
             }
             catch (Exception e)
             {
                 Debug.LogWarning("[BluetoothSuit] Test pulse error: " + e.Message);
+            }
+        }
+
+        /// <summary>Send a custom TrueGear effect content JSON (pre-base64 Body).</summary>
+        public void SendTrueGearContent(string effectJson)
+        {
+            if (!EnabledByConfig || m_Transport == null) return;
+            if (!(m_Transport is TrueGearSuitTransport trueGear)) return;
+            try
+            {
+                _ = SendTrueGearContentSafe(trueGear, effectJson);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[BluetoothSuit] TrueGear content error: " + e.Message);
             }
         }
 
@@ -292,6 +328,45 @@ namespace FPSGame.Bluetooth
             catch (Exception e)
             {
                 Debug.LogWarning("[BluetoothSuit] SendAll error: " + e.Message);
+            }
+        }
+
+        async Task SendTrueGearHitSafe(TrueGearSuitTransport trueGear, float damageNormalized)
+        {
+            try
+            {
+                await trueGear.PlayHitAsync(damageNormalized);
+                RaiseChanged();
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[BluetoothSuit] TrueGear hit error: " + e.Message);
+            }
+        }
+
+        async Task SendTrueGearTestSafe(TrueGearSuitTransport trueGear)
+        {
+            try
+            {
+                await trueGear.PlayTestAsync();
+                RaiseChanged();
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[BluetoothSuit] TrueGear test error: " + e.Message);
+            }
+        }
+
+        async Task SendTrueGearContentSafe(TrueGearSuitTransport trueGear, string effectJson)
+        {
+            try
+            {
+                await trueGear.PlayContentAsync(effectJson);
+                RaiseChanged();
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[BluetoothSuit] TrueGear content send error: " + e.Message);
             }
         }
 
@@ -322,3 +397,4 @@ namespace FPSGame.Bluetooth
         }
     }
 }
+

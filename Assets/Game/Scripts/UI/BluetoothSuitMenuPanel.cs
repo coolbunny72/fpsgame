@@ -50,7 +50,7 @@ namespace FPSGame
             var bg = TacticalUI.Box("Bg", transform, Vector2.zero, Vector2.one, new Color(0.012f, 0.03f, 0.05f, 0.88f));
             bg.raycastTarget = true;
 
-            var title = TacticalUI.Label("Title", transform, "VIBE SUITS", 34, m_Font, Color.white,
+            var title = TacticalUI.Label("Title", transform, "TRUEGEAR", 34, m_Font, Color.white,
                 new Vector2(0.05f, 0.90f), new Vector2(0.95f, 0.98f), TMPro.TextAlignmentOptions.Center);
             title.fontStyle = TMPro.FontStyles.Bold;
             title.enableAutoSizing = true;

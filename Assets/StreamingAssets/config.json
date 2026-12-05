@@ -89,9 +89,10 @@
         "hitChanceAtFarDistance": 0.2800000011920929,
         "accuracyMultiplier": 1.0
     },
-    "vr": false,
-    "bluetooth": false,
+    "vr": true,
+    "bluetooth": true,
     "bluetoothSimulate": false,
+    "trueGearWebSocketUrl": "ws://127.0.0.1:18233/v1/tact/",
     "irTouch": false,
     "enemyAttackMultiplier": 0.699999988079071,
     "bossHitCounts": [
