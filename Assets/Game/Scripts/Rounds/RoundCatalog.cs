@@ -68,6 +68,8 @@ namespace FPSGame
         public const float DefaultRainIntensity = 0.60f;
         public const float DefaultCloudIntensity = 0.70f;
         public const float DefaultFogIntensity = 0.55f;
+        public const float DefaultCloudMinHeight = 14f;
+        public const float CloudHeightSpan = 16f;
 
         [Header("Weather (multi-select)")]
         [Tooltip("Soft falling snow across the battlefield.")]
@@ -88,6 +90,9 @@ namespace FPSGame
         [Range(0.05f, 1f)]
         [Tooltip("How heavy the cloud cover is. Default 0.70.")]
         public float weatherCloudIntensity = DefaultCloudIntensity;
+        [Range(2f, 120f)]
+        [Tooltip("Lowest cloud height above the player in metres. Clouds are spread from this height up by CloudHeightSpan. Default 14.")]
+        public float weatherCloudMinHeight = DefaultCloudMinHeight;
         [Tooltip("Fog haze around the player.")]
         public bool weatherFog;
         [Range(0.05f, 1f)]
@@ -99,6 +104,9 @@ namespace FPSGame
         public float SnowIntensity => weatherSnow ? ClampIntensity(weatherSnowIntensity, DefaultSnowIntensity) : 0f;
         public float RainIntensity => weatherRain ? ClampIntensity(weatherRainIntensity, DefaultRainIntensity) : 0f;
         public float CloudIntensity => weatherDarkClouds ? ClampIntensity(weatherCloudIntensity, DefaultCloudIntensity) : 0f;
+        public float CloudMinHeight => weatherCloudMinHeight <= 0.001f
+            ? DefaultCloudMinHeight
+            : Mathf.Clamp(weatherCloudMinHeight, 2f, 120f);
         public float FogIntensity => weatherFog ? ClampIntensity(weatherFogIntensity, DefaultFogIntensity) : 0f;
 
         static float ClampIntensity(float value, float fallback)

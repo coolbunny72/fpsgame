@@ -8,8 +8,8 @@ namespace FPSGame
     /// <summary>
     /// Loads the enemy navigation mesh. Uses assets baked by "FPSGame > Rebake Enemy NavMesh" when assigned,
     /// otherwise bakes from scene colliders at startup. Registers both Humanoid (small robots) and Boss meshes.
-    /// Floor / crossing sources are flattened to axis-aligned slabs (per height band) so convex kit geometry
-    /// does not create noisy slopes, while slightly elevated decks remain walkable.
+    /// Walkable ground (floors, raised decks, ramps, slopes, stairs) is baked from its real collider geometry,
+    /// not flattened, so sloped / raised areas stay walkable. Props and walls are carved Not Walkable.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     public class EnemyNavMesh : MonoBehaviour
@@ -19,12 +19,14 @@ namespace FPSGame
 
         const int AreaWalkable = 0;
         const int AreaNotWalkable = 1;
-        const float BakeAgentSlopeDegrees = 12f;
+        // Generous slope limit so ramps / hills are walkable; props are carved Not Walkable.
+        const float BakeAgentSlopeDegrees = 50f;
+        // Stairs are walkable too (stepped geometry stays under the agent climb height).
+        const bool IncludeStairsAsWalkable = true;
         // Roads / crossings sit a few tenths above asphalt — climb must clear that step.
         const float BakeAgentClimb = 0.7f;
         // Auto-include raised decks this far above the main floor band (named bridges can go higher).
         const float MaxElevatedAboveMain = 3.25f;
-        const float HeightBandMerge = 0.35f;
 
         public NavMeshData bakedData;
         [Tooltip("Wider clearance mesh for Obliterator-sized bosses. Built at runtime if missing.")]
@@ -53,6 +55,7 @@ namespace FPSGame
 
         public static NavMeshData Build(Scene scene, int agentTypeId)
         {
+            s_SlopedCache.Clear();
             var colliders = new List<Collider>();
             foreach (var root in scene.GetRootGameObjects())
                 foreach (var col in root.GetComponentsInChildren<Collider>())
@@ -60,10 +63,12 @@ namespace FPSGame
 
             var floors = new List<Collider>();
             var obstacles = new List<Collider>();
+            var slopes = new List<Collider>();
             for (int i = 0; i < colliders.Count; i++)
             {
                 var col = colliders[i];
                 if (IsWalkableFloor(col)) floors.Add(col);
+                else if (IsSlopedWalkable(col)) slopes.Add(col);
                 else if (IsBlockingProp(col) || IsStructuralObstacle(col)) obstacles.Add(col);
             }
 
@@ -75,6 +80,7 @@ namespace FPSGame
                 else bounds.Encapsulate(col.bounds);
             }
             for (int i = 0; i < floors.Count; i++) Encapsulate(floors[i]);
+            for (int i = 0; i < slopes.Count; i++) Encapsulate(slopes[i]);
             for (int i = 0; i < obstacles.Count; i++) Encapsulate(obstacles[i]);
             if (!hasBounds)
             {
@@ -98,7 +104,19 @@ namespace FPSGame
                 });
             }
 
-            // Collect only as Not Walkable carving geometry (props/walls). Floors are injected as flat slabs.
+            // Raised decks / bridges / crossings are walkable at their real height.
+            float floorBandY = EstimateFloorBandY(floors);
+            var walkable = new HashSet<Collider>(floors);
+            for (int i = 0; i < slopes.Count; i++) walkable.Add(slopes[i]);
+            for (int i = 0; i < colliders.Count; i++)
+            {
+                var col = colliders[i];
+                if (walkable.Contains(col)) continue;
+                if (IsElevatedCrossing(col, floorBandY)) walkable.Add(col);
+            }
+
+            // Use the real collider geometry (no flattening) so sloped / raised ground stays as authored.
+            // Walkable ground keeps its true shape; props / walls are carved Not Walkable.
             var collected = new List<NavMeshBuildSource>();
             NavMeshBuilder.CollectSources(
                 bounds, ~0, NavMeshCollectGeometry.PhysicsColliders, AreaNotWalkable, markups, collected);
@@ -107,112 +125,22 @@ namespace FPSGame
             {
                 if (!(s.component is Collider col)) return true;
                 if (!IsLevelGeometry(col)) return true;
-                // Never keep raw floors/ramps/stairs — they create raised/sloped walkable polys.
-                if (IsWalkableFloor(col) || IsRampOrStair(col)) return true;
-                // Keep blocking / structural colliders as carve-outs.
+                if (walkable.Contains(col)) return false;
                 return !(IsBlockingProp(col) || IsStructuralObstacle(col));
             });
 
-            // Force every remaining source to Not Walkable so prop tops cannot become platforms.
             for (int i = 0; i < collected.Count; i++)
             {
                 var src = collected[i];
-                src.area = AreaNotWalkable;
+                bool isWalkable = src.component is Collider c && walkable.Contains(c);
+                src.area = isWalkable ? AreaWalkable : AreaNotWalkable;
                 collected[i] = src;
             }
-
-            float floorBandY = EstimateFloorBandY(floors);
-
-            // Slightly elevated crossings / bridges / decks — walkable slabs at their own height.
-            for (int i = 0; i < colliders.Count; i++)
-            {
-                var col = colliders[i];
-                if (floors.Contains(col)) continue;
-                if (!IsElevatedCrossing(col, floorBandY)) continue;
-                floors.Add(col);
-            }
-
-            int flatCount = AddWalkableFloorSlabs(collected, floors, floorBandY);
-            if (flatCount == 0 && floors.Count > 0)
-            {
-                for (int i = 0; i < floors.Count; i++)
-                    collected.Add(BuildFlatFloorSource(floors[i], ApproximateSurfaceY(floors[i])));
-            }
-
             var settings = ResolveSettings(agentTypeId);
             var data = NavMeshBuilder.BuildNavMeshData(settings, collected, bounds, Vector3.zero, Quaternion.identity);
             string suffix = agentTypeId == BossAgentTypeId ? "_Boss" : "";
             data.name = scene.name + "_EnemyNavMesh" + suffix;
             return data;
-        }
-
-        /// <summary>
-        /// Axis-aligned thin slab covering the collider's XZ footprint at a flat walk height.
-        /// Avoids raised / tilted polygons from convex hulls and ramp meshes.
-        /// </summary>
-        static NavMeshBuildSource BuildFlatFloorSource(Collider col, float walkY)
-        {
-            var b = col.bounds;
-            const float thickness = 0.12f;
-            var center = new Vector3(b.center.x, walkY - thickness * 0.5f, b.center.z);
-            var size = new Vector3(Mathf.Max(0.75f, b.size.x), thickness, Mathf.Max(0.75f, b.size.z));
-
-            return new NavMeshBuildSource
-            {
-                shape = NavMeshBuildSourceShape.Box,
-                transform = Matrix4x4.TRS(center, Quaternion.identity, Vector3.one),
-                size = size,
-                area = AreaWalkable,
-                component = col,
-                generateLinks = false
-            };
-        }
-
-        /// <summary>
-        /// Emit flat walkable slabs clustered by surface height so roads / crossings keep their elevation
-        /// instead of being crushed onto the main ground band.
-        /// </summary>
-        static int AddWalkableFloorSlabs(List<NavMeshBuildSource> collected, List<Collider> floors, float mainFloorY)
-        {
-            var entries = new List<(Collider col, float y)>(floors.Count);
-            for (int i = 0; i < floors.Count; i++)
-            {
-                var col = floors[i];
-                float surfaceY = ApproximateSurfaceY(col);
-                bool named = IsNamedCrossing(col);
-                float rise = surfaceY - mainFloorY;
-                // Keep main band + slightly elevated decks; named bridges/crossings may sit higher.
-                if (!named && rise > MaxElevatedAboveMain) continue;
-                if (!named && rise < -0.75f) continue;
-                entries.Add((col, surfaceY));
-            }
-
-            if (entries.Count == 0) return 0;
-
-            entries.Sort((a, b) => a.y.CompareTo(b.y));
-            int added = 0;
-            int bandStart = 0;
-            while (bandStart < entries.Count)
-            {
-                float bandY = entries[bandStart].y;
-                int bandEnd = bandStart + 1;
-                float sum = bandY;
-                while (bandEnd < entries.Count
-                       && entries[bandEnd].y - bandY <= HeightBandMerge)
-                {
-                    sum += entries[bandEnd].y;
-                    bandEnd++;
-                }
-
-                float walkY = sum / (bandEnd - bandStart);
-                for (int i = bandStart; i < bandEnd; i++)
-                {
-                    collected.Add(BuildFlatFloorSource(entries[i].col, walkY));
-                    added++;
-                }
-                bandStart = bandEnd;
-            }
-            return added;
         }
 
         /// <summary>
@@ -323,7 +251,8 @@ namespace FPSGame
                 }
             }
 
-            // Keep bake nearly flat — steep kit faces must not become walkable slopes.
+            // Allow real ramps / hills to be walkable. Props are carved Not Walkable and floors are flat slabs,
+            // so this does not turn kit walls or crates into slopes.
             settings.agentSlope = BakeAgentSlopeDegrees;
             settings.agentClimb = BakeAgentClimb;
             return settings;
@@ -374,6 +303,64 @@ namespace FPSGame
             return false;
         }
 
+        static readonly Dictionary<Collider, bool> s_SlopedCache = new Dictionary<Collider, bool>();
+
+        /// <summary>
+        /// Ramps, slopes, hills and (optionally) stairs robots should be able to walk on.
+        /// These are baked as real walkable geometry instead of being dropped or flattened.
+        /// Also includes explicitly whitelisted kit pieces (see s_ForcedWalkableNamePrefixes).
+        /// </summary>
+        public static bool IsSlopedWalkable(Collider col)
+        {
+            if (col == null) return false;
+            // Enemies / player / triggers are never level geometry (state can change, so not cached).
+            if (!IsLevelGeometry(col)) return false;
+            if (s_SlopedCache.TryGetValue(col, out bool cached)) return cached;
+
+            if (s_SlopedCache.Count > 4000) s_SlopedCache.Clear();
+            bool result = ComputeSlopedWalkable(col);
+            s_SlopedCache[col] = result;
+            return result;
+        }
+
+        /// <summary>
+        /// Kit pieces whose names contain "wall" but are really walkable ground (raised floor / elevation pieces).
+        /// Matched on the collider's own object name (prefix), so the name filters below don't treat them as walls.
+        /// </summary>
+        static readonly string[] s_ForcedWalkableNamePrefixes =
+        {
+            "UNIConcrete_wall_v1_S_R_2",   // matches ..._R_2 and ..._R_2f
+        };
+
+        static bool IsForcedWalkable(Collider col)
+        {
+            string n = col.name;
+            for (int i = 0; i < s_ForcedWalkableNamePrefixes.Length; i++)
+                if (n.StartsWith(s_ForcedWalkableNamePrefixes[i], System.StringComparison.OrdinalIgnoreCase))
+                    return true;
+            return false;
+        }
+
+        static bool ComputeSlopedWalkable(Collider col)
+        {
+            if (IsForcedWalkable(col)) return true;
+
+            string path = ObjectPath(col.transform).ToLowerInvariant();
+            if (ContainsAny(path,
+                    "wall", "fence", "column", "door", "gate", "barrier", "rail",
+                    "crate", "barrel", "drum", "pipe", "flue", "cover", "prop_", "env_prop"))
+                return false;
+
+            if (ContainsAny(path, "ramp", "slope", "road_up"))
+                return true;
+
+            if (!IsRampOrStair(col)) return false;
+
+            bool stairName = ContainsAny(path, "stair_", "_stairs", "stairs", "staired");
+            if (stairName && !IncludeStairsAsWalkable) return false;
+            return true;
+        }
+
         public static bool IsRampOrStair(Collider col)
         {
             if (col == null) return false;
@@ -412,6 +399,8 @@ namespace FPSGame
         public static bool IsBlockingProp(Collider col)
         {
             if (col == null) return false;
+            // Walkable ramps / stairs are not obstacles — otherwise capsule checks reject every spot on them.
+            if (IsSlopedWalkable(col)) return false;
             var size = col.bounds.size;
             if (size.y >= 0.55f) return true;
             float horizontal = Mathf.Max(size.x, size.z);

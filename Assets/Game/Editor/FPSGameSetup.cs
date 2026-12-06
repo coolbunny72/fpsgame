@@ -167,6 +167,72 @@ namespace FPSGame.EditorTools
             Debug.Log("[FPSGame] Enemy NavMesh rebaked (Humanoid + Boss).");
         }
 
+        /// <summary>
+        /// Rebakes humanoid + boss NavMesh assets for every round in the RoundCatalog (and re-links them in each scene).
+        /// Use after changing NavMesh rules (e.g. adding sloped land) so all rounds pick up the new mesh.
+        /// </summary>
+        [MenuItem("FPSGame/Rebake Enemy NavMesh (All Rounds)", priority = 21)]
+        public static void RebakeAllRoundsNavMenu()
+        {
+            var catalog = RoundCatalog.Load();
+            if (catalog == null || catalog.rounds == null || catalog.rounds.Count == 0)
+            {
+                EditorUtility.DisplayDialog("Rebake NavMesh", "No rounds found in the RoundCatalog.", "OK");
+                return;
+            }
+
+            if (!EditorUtility.DisplayDialog(
+                    "Rebake NavMesh (All Rounds)",
+                    "This opens each round scene, rebakes its enemy NavMesh (with sloped land) and saves the scene.\n\nContinue?",
+                    "Rebake All", "Cancel"))
+                return;
+
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+
+            string startScene = SceneManager.GetActiveScene().path;
+            var seen = new HashSet<string>();
+            int done = 0, skipped = 0;
+            try
+            {
+                for (int i = 0; i < catalog.rounds.Count; i++)
+                {
+                    var round = catalog.rounds[i];
+                    string path = round != null ? round.scenePath : null;
+                    if (string.IsNullOrEmpty(path) || !System.IO.File.Exists(path) || !seen.Add(path))
+                    {
+                        skipped++;
+                        continue;
+                    }
+
+                    EditorUtility.DisplayProgressBar("Rebake NavMesh", path, (i + 1f) / catalog.rounds.Count);
+                    var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                    var nav = Object.FindAnyObjectByType<EnemyNavMesh>();
+                    if (nav == null)
+                    {
+                        skipped++;
+                        continue;
+                    }
+
+                    var (humanoid, boss) = BakeNavMeshAssets(scene);
+                    nav.bakedData = humanoid;
+                    nav.bakedBossData = boss;
+                    EditorUtility.SetDirty(nav);
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    EditorSceneManager.SaveScene(scene);
+                    done++;
+                }
+            }
+            finally
+            {
+                EditorUtility.ClearProgressBar();
+                if (!string.IsNullOrEmpty(startScene) && System.IO.File.Exists(startScene))
+                    EditorSceneManager.OpenScene(startScene, OpenSceneMode.Single);
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[FPSGame] Enemy NavMesh rebaked for {done} round scene(s), skipped {skipped}.");
+        }
+
         [MenuItem("FPSGame/Snap All To Ground", priority = 22)]
         public static void SnapAllToGroundMenu()
         {

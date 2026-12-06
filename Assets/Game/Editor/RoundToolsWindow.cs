@@ -40,6 +40,7 @@ namespace FPSGame.EditorTools
         int m_WeatherRainAudio; // 0 = rain1, 1 = rain2
         bool m_WeatherDarkClouds;
         float m_WeatherCloudIntensity = RoundEntry.DefaultCloudIntensity;
+        float m_WeatherCloudMinHeight = RoundEntry.DefaultCloudMinHeight;
         bool m_WeatherFog;
         float m_WeatherFogIntensity = RoundEntry.DefaultFogIntensity;
         int m_BossHitsToKill = 20;
@@ -582,6 +583,17 @@ namespace FPSGame.EditorTools
                         new[] { "rain1.mp3", "rain2.mp3" });
                 }
                 DrawWeatherRow("Clouds heaviness", ref m_WeatherDarkClouds, ref m_WeatherCloudIntensity, RoundEntry.DefaultCloudIntensity);
+                using (new EditorGUI.DisabledScope(!m_WeatherDarkClouds))
+                {
+                    EditorGUILayout.BeginHorizontal();
+                    GUILayout.Space(22);
+                    m_WeatherCloudMinHeight = EditorGUILayout.Slider(
+                        new GUIContent("Clouds lowest height", "Lowest cloud height above the player (metres). Clouds spread upward from here."),
+                        m_WeatherCloudMinHeight, 2f, 120f);
+                    if (GUILayout.Button("Default", GUILayout.Width(58)))
+                        m_WeatherCloudMinHeight = RoundEntry.DefaultCloudMinHeight;
+                    EditorGUILayout.EndHorizontal();
+                }
                 DrawWeatherRow("Fog heaviness", ref m_WeatherFog, ref m_WeatherFogIntensity, RoundEntry.DefaultFogIntensity);
 
                 if (GUILayout.Button("Save Round Settings", GUILayout.Height(26)))
@@ -734,6 +746,7 @@ namespace FPSGame.EditorTools
             entry.weatherRainAudio = Mathf.Clamp(m_WeatherRainAudio, 0, 1);
             entry.weatherDarkClouds = m_WeatherDarkClouds;
             entry.weatherCloudIntensity = Mathf.Clamp(m_WeatherCloudIntensity, 0.05f, 1f);
+            entry.weatherCloudMinHeight = Mathf.Clamp(m_WeatherCloudMinHeight, 2f, 120f);
             entry.weatherFog = m_WeatherFog;
             entry.weatherFogIntensity = Mathf.Clamp(m_WeatherFogIntensity, 0.05f, 1f);
             if (m_HasBoss)
@@ -763,7 +776,7 @@ namespace FPSGame.EditorTools
             var parts = new List<string>();
             if (entry.weatherSnow) parts.Add($"snow@{entry.SnowIntensity:0.##}");
             if (entry.weatherRain) parts.Add($"rain@{entry.RainIntensity:0.##}/{(entry.weatherRainAudio == 1 ? "rain2" : "rain1")}");
-            if (entry.weatherDarkClouds) parts.Add($"clouds@{entry.CloudIntensity:0.##}");
+            if (entry.weatherDarkClouds) parts.Add($"clouds@{entry.CloudIntensity:0.##}/min{entry.CloudMinHeight:0.#}m");
             if (entry.weatherFog) parts.Add($"fog@{entry.FogIntensity:0.##}");
             return string.Join(" ", parts);
         }
@@ -938,6 +951,7 @@ namespace FPSGame.EditorTools
                 m_WeatherRainAudio = Mathf.Clamp(entry.weatherRainAudio, 0, 1);
                 m_WeatherDarkClouds = entry.weatherDarkClouds;
                 m_WeatherCloudIntensity = IntensityOrDefault(entry.weatherCloudIntensity, RoundEntry.DefaultCloudIntensity);
+                m_WeatherCloudMinHeight = entry.CloudMinHeight;
                 m_WeatherFog = entry.weatherFog;
                 m_WeatherFogIntensity = IntensityOrDefault(entry.weatherFogIntensity, RoundEntry.DefaultFogIntensity);
             }
@@ -963,6 +977,7 @@ namespace FPSGame.EditorTools
                 m_WeatherRainAudio = 0;
                 m_WeatherDarkClouds = false;
                 m_WeatherCloudIntensity = RoundEntry.DefaultCloudIntensity;
+                m_WeatherCloudMinHeight = RoundEntry.DefaultCloudMinHeight;
                 m_WeatherFog = false;
                 m_WeatherFogIntensity = RoundEntry.DefaultFogIntensity;
             }

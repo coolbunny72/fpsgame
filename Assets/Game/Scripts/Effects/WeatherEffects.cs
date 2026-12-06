@@ -195,7 +195,7 @@ namespace FPSGame
                 StartRainAudio(round.weatherRainAudio, rain);
             }
             if (snow > 0f) BuildSnowInView(snow);
-            if (clouds > 0f) BuildCloudsInView(clouds);
+            if (clouds > 0f) BuildCloudsInView(clouds, round.CloudMinHeight);
 
             if (fog > 0f) ApplyThickFog(fog, clouds > 0f);
             if (clouds > 0f) ApplyDarkSky(clouds);
@@ -426,7 +426,7 @@ namespace FPSGame
             }
         }
 
-        void BuildCloudsInView(float heaviness)
+        void BuildCloudsInView(float heaviness, float minHeight)
         {
             var root = EnsureRoot(ref m_CloudRoot, "CloudField");
             m_CloudDrifts.Clear();
@@ -442,7 +442,7 @@ namespace FPSGame
                 if (vfx == null) continue;
 
                 float height01 = Hash01(i, 23, 9);
-                float height = Mathf.Lerp(14f, 30f, height01); // ~4–9 floors
+                float height = Mathf.Lerp(minHeight, minHeight + RoundEntry.CloudHeightSpan, height01);
 
                 Vector3 home;
                 if (Hash01(i, 17, 7) < 0.82f)

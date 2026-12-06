@@ -41,6 +41,7 @@ MonoBehaviour:
     weatherRainAudio: 1
     weatherDarkClouds: 1
     weatherCloudIntensity: 0.7
+    weatherCloudMinHeight: 10
     weatherFog: 0
     weatherFogIntensity: 0.1
   - zoneId: Zone 2
@@ -68,6 +69,7 @@ MonoBehaviour:
     weatherRainAudio: 0
     weatherDarkClouds: 0
     weatherCloudIntensity: 0.7
+    weatherCloudMinHeight: 14
     weatherFog: 0
     weatherFogIntensity: 0.55
   - zoneId: Zone 2
@@ -95,6 +97,7 @@ MonoBehaviour:
     weatherRainAudio: 0
     weatherDarkClouds: 0
     weatherCloudIntensity: 0.7
+    weatherCloudMinHeight: 14
     weatherFog: 0
     weatherFogIntensity: 0.55
   - zoneId: Zone 2
@@ -122,6 +125,7 @@ MonoBehaviour:
     weatherRainAudio: 0
     weatherDarkClouds: 0
     weatherCloudIntensity: 0.7
+    weatherCloudMinHeight: 14
     weatherFog: 0
     weatherFogIntensity: 0.55
   - zoneId: Zone 2
@@ -149,6 +153,7 @@ MonoBehaviour:
     weatherRainAudio: 0
     weatherDarkClouds: 0
     weatherCloudIntensity: 0.7
+    weatherCloudMinHeight: 14
     weatherFog: 0
     weatherFogIntensity: 0.55
   - zoneId: Zone 2
@@ -176,6 +181,7 @@ MonoBehaviour:
     weatherRainAudio: 0
     weatherDarkClouds: 0
     weatherCloudIntensity: 0.7
+    weatherCloudMinHeight: 14
     weatherFog: 0
     weatherFogIntensity: 0.55
   - zoneId: Zone 2
@@ -203,6 +209,7 @@ MonoBehaviour:
     weatherRainAudio: 0
     weatherDarkClouds: 0
     weatherCloudIntensity: 0.7
+    weatherCloudMinHeight: 14
     weatherFog: 0
     weatherFogIntensity: 0.55
   - zoneId: Zone 1
@@ -230,6 +237,7 @@ MonoBehaviour:
     weatherRainAudio: 0
     weatherDarkClouds: 0
     weatherCloudIntensity: 0.7
+    weatherCloudMinHeight: 14
     weatherFog: 0
     weatherFogIntensity: 0.55
   - zoneId: Zone 1
@@ -257,6 +265,7 @@ MonoBehaviour:
     weatherRainAudio: 0
     weatherDarkClouds: 0
     weatherCloudIntensity: 0.7
+    weatherCloudMinHeight: 14
     weatherFog: 0
     weatherFogIntensity: 0.55
   - zoneId: Zone 1
@@ -284,6 +293,7 @@ MonoBehaviour:
     weatherRainAudio: 0
     weatherDarkClouds: 0
     weatherCloudIntensity: 0.7
+    weatherCloudMinHeight: 14
     weatherFog: 0
     weatherFogIntensity: 0.55
   - zoneId: Zone 1
@@ -311,5 +321,6 @@ MonoBehaviour:
     weatherRainAudio: 0
     weatherDarkClouds: 0
     weatherCloudIntensity: 0.7
+    weatherCloudMinHeight: 14
     weatherFog: 0
     weatherFogIntensity: 0.55
